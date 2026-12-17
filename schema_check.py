@@ -1,6 +1,5 @@
 import pandas as pd
 
-
 SCHEMA = {
     "subscriber_id": {
         "type": "str",
