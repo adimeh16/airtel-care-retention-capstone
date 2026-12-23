@@ -181,7 +181,7 @@ Using a global median instead would increase the MAE by approximately INR 136.90
 
 A global method may be more appropriate if the dataset contains very few records per plan or if plan-level groups are not sufficiently representative. However, where plans have different pricing structures, plan-wise imputation better preserves those differences.
 
-*The MAE figures above should be checked against the generated `outputs/imputation_experiment.csv` before final submission.*
+The MAE values are reported from the generated `outputs/imputation_experiment.csv`.
 
 ### 7. Part A files and outputs
 
@@ -433,7 +433,7 @@ The ledger records the required ten decisions. Measurements refer to the generat
 | D-4 | Threshold 0.30, F1-oriented threshold 0.25, and higher contact-cost threshold 0.70 | Threshold 0.30 net value ₹27,160; F1 optimum 0.25; doubled contact-cost threshold 0.70; Part D threshold output | Use threshold 0.30 for the financial decision | Threshold choice is sensitive to assumed contact and churn costs and should be recalibrated with real business data. |
 | E-1 | One extraction attempt versus retries up to two or three | Accepted: 230/300 at one attempt and 293/300 at two or three; rejected 70 versus 7; `outputs/extraction_tradeoff.csv` | `max_attempts=2` | More retries raise prompt/API work; third attempt did not increase accepted records. |
 | E-2 | Article chunks versus word-window chunks; k and similarity threshold | Selected article strategy, k=3, threshold=0.30; 19 correct, 0 wrong, 10 correct refusals; `outputs/retrieval_eval.csv`, `outputs/rag_choice.json` | Article chunks, k=3, threshold=0.30 | Threshold can increase over-refusal; lexical hash embeddings approximate word overlap rather than semantic understanding. |
-| E-4 | Urgency-only queue versus risk-aware queue | Churn rate 0.12 vs 0.6087; risk lift 4.39×; urgency-only queue contained 17 Low-band tickets; `outputs/queue_evaluation.json` | Risk-aware ordering after urgency | Prioritizes retention impact, but pushes lower-risk customers down even if they have urgent service needs; SLA and fairness policies must remain safeguards. |
+| E-5 | Urgency-only queue versus risk-aware queue | Churn rate 0.12 vs 0.6087; risk lift 4.39×; urgency-only queue contained 17 Low-band tickets; `outputs/queue_evaluation.json` | Risk-aware ordering after urgency | Prioritizes retention impact, but pushes lower-risk customers down even if they have urgent service needs; SLA and fairness policies must remain safeguards. |
 
 ---
 
